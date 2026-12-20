@@ -1,0 +1,480 @@
+/* =====================================================================
+   css/scenes/card.css · scene 6 `card`: Keepsake Polaroid Letter Card
+   + the read-it-all / save-as-picture overlay styles (.overlay .letter-*).
+   ===================================================================== */
+
+.scene--card {
+  overflow-x: hidden;
+  overflow-y: auto;
+  --k-rose: #e6688f;
+  --k-rose-deep: #b84269;
+  --k-plum: #3e2538;
+  --k-soft: #664c62;
+  --k-font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --k-font-script: 'Dancing Script', 'Shantell Sans', cursive;
+  --k-font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* ---------- Centered stage below chrome & above dock ---------- */
+.scene--card .keepsake-stage {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--chrome-h) + env(safe-area-inset-top) + 18px);
+  bottom: calc(var(--dock-h) + env(safe-area-inset-bottom) - 18px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 26px var(--gutter) 12px;
+  pointer-events: none;
+}
+
+.scene--card .keepsake-card {
+  position: relative;
+  width: min(860px, 94vw);
+  max-height: 100%;
+  padding: clamp(24px, 3.6vw, 34px) clamp(20px, 3.6vw, 34px) 22px;
+  border-radius: 26px;
+  background: linear-gradient(155deg, rgba(255, 250, 244, 0.96) 0%, rgba(253, 241, 246, 0.94) 55%, rgba(246, 239, 252, 0.94) 100%);
+  border: 1.5px solid rgba(255, 241, 214, 0.85);
+  box-shadow:
+    0 28px 65px -16px rgba(0, 0, 0, 0.72),
+    0 0 60px -12px rgba(255, 178, 91, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  color: var(--k-plum);
+  pointer-events: auto;
+  overflow: visible;
+}
+
+/* Wax-seal heart badge */
+.scene--card .keepsake-seal {
+  position: absolute;
+  top: -21px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 1.2rem;
+  color: #fff;
+  background: linear-gradient(145deg, #f388a8 0%, #c8446c 100%);
+  border: 3px solid #fff8f4;
+  box-shadow: 0 8px 24px rgba(200, 68, 108, 0.45);
+}
+
+/* Two-column keepsake spread */
+.scene--card .keepsake-layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: clamp(20px, 3.2vw, 32px);
+  align-items: center;
+}
+
+.scene--card .keepsake-layout.no-portrait {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Tilted Polaroid Portrait */
+.scene--card .keepsake-polaroid {
+  position: relative;
+  margin: 0;
+  padding: 10px 10px 16px;
+  background: #fffdfb;
+  border-radius: 10px;
+  box-shadow:
+    0 18px 34px rgba(62, 30, 48, 0.22),
+    0 3px 8px rgba(62, 30, 48, 0.1),
+    inset 0 0 0 1px rgba(240, 218, 224, 0.85);
+  transform: rotate(-2.4deg);
+  transition: transform 0.45s var(--ease-out), box-shadow 0.45s ease;
+}
+
+.scene--card .keepsake-polaroid:hover {
+  transform: rotate(0deg) translateY(-4px) scale(1.02);
+  box-shadow: 0 24px 44px rgba(62, 30, 48, 0.28);
+}
+
+.scene--card .keepsake-tape {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 64px;
+  height: 18px;
+  margin-left: -32px;
+  border-radius: 3px;
+  background: linear-gradient(135deg, rgba(255, 214, 224, 0.88), rgba(253, 226, 173, 0.78));
+  box-shadow: 0 2px 6px rgba(62, 30, 48, 0.14);
+  transform: rotate(2deg);
+}
+
+.scene--card .keepsake-photo-win {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #f5e6ea;
+}
+
+.scene--card .keepsake-photo-win img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.scene--card .keepsake-caption {
+  margin-top: 10px;
+  text-align: center;
+  font-family: var(--k-font-script);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--k-rose-deep);
+}
+
+/* Right letter column */
+.scene--card .keepsake-content {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.scene--card .keepsake-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed rgba(184, 66, 105, 0.28);
+}
+
+.scene--card .keepsake-titles {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.scene--card .keepsake-to {
+  font-family: var(--k-font-script);
+  font-size: clamp(1.42rem, 2.8vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--k-rose-deep);
+}
+
+.scene--card .keepsake-sub {
+  font-family: var(--k-font-display);
+  font-style: italic;
+  font-size: 0.88rem;
+  color: var(--k-soft);
+}
+
+.scene--card .keepsake-counter {
+  flex-shrink: 0;
+  padding-top: 4px;
+  font-family: var(--k-font-sans);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--k-soft);
+}
+
+/* Slides viewport */
+.scene--card .keepsake-viewport {
+  position: relative;
+  min-height: 185px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.scene--card .keepsake-viewport[hidden],
+.scene--card .keepsake-progress[hidden],
+.scene--card .k-chip[hidden],
+.scene--card .keepsake-full[hidden] {
+  display: none;
+}
+
+.scene--card .keepsake-slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+  transition: opacity 0.55s ease, transform 0.65s var(--ease-out);
+}
+
+.scene--card .keepsake-slide.is-active {
+  position: relative;
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.scene--card .keepsake-slide p {
+  margin: 0;
+  font-family: var(--k-font-display);
+  font-style: italic;
+  font-size: clamp(1rem, 2vw, 1.16rem);
+  line-height: 1.5;
+  color: var(--k-plum);
+}
+
+.scene--card .keepsake-slide p.keepsake-emphasis {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--k-rose-deep);
+}
+
+.scene--card .keepsake-slide p.keepsake-quote,
+.scene--card .keepsake-quote-inline {
+  font-family: var(--k-font-display);
+  font-style: italic;
+  font-weight: 600;
+  color: #8f3c63;
+  padding: 4px 12px;
+  border-left: 3px solid var(--k-rose);
+  background: rgba(255, 224, 236, 0.58);
+  border-radius: 0 8px 8px 0;
+}
+
+.scene--card .keepsake-slide p.keepsake-grand {
+  font-family: var(--k-font-script);
+  font-style: normal;
+  font-size: clamp(1.95rem, 4vw, 2.55rem);
+  font-weight: 700;
+  color: var(--k-rose-deep);
+  margin-top: 2px;
+}
+
+.scene--card .keepsake-slide p.keepsake-closing {
+  font-style: normal;
+  font-weight: 600;
+  font-size: 0.98rem;
+  color: var(--k-soft);
+}
+
+/* Inline scrollable full letter */
+.scene--card .keepsake-full {
+  max-height: min(42vh, 290px);
+  overflow-y: auto;
+  padding: 10px 10px 22px 2px;
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  font-family: var(--k-font-display);
+  font-size: 0.95rem;
+  line-height: 1.64;
+  color: var(--k-plum);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(214, 90, 128, 0.45) transparent;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 5%, black 92%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 5%, black 92%, transparent 100%);
+}
+
+.scene--card .keepsake-full::-webkit-scrollbar { width: 6px; }
+.scene--card .keepsake-full::-webkit-scrollbar-track { background: transparent; }
+.scene--card .keepsake-full::-webkit-scrollbar-thumb { background: rgba(214, 90, 128, 0.42); border-radius: 999px; }
+
+.scene--card .keepsake-stanza { margin: 0; }
+.scene--card .keepsake-stanza strong { color: var(--k-rose-deep); }
+.scene--card .keepsake-quote-inline { display: inline-block; margin-top: 4px; }
+
+.scene--card .keepsake-signoff {
+  margin: 6px 0 0;
+  text-align: right;
+  font-size: 0.95rem;
+  color: var(--k-soft);
+}
+
+.scene--card .keepsake-signoff span {
+  font-family: var(--k-font-script);
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--k-rose-deep);
+}
+
+/* Progress bar */
+.scene--card .keepsake-progress {
+  width: 100%;
+  height: 4px;
+  margin: 16px 0 14px;
+  border-radius: 999px;
+  background: rgba(184, 66, 105, 0.14);
+  overflow: hidden;
+}
+
+.scene--card .keepsake-progress-fill {
+  display: block;
+  height: 100%;
+  width: 10%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f388a8 0%, #f6c667 100%);
+  transition: width 0.5s var(--ease-out);
+}
+
+/* Card buttons */
+.scene--card .keepsake-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+}
+
+.scene--card .k-chip {
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(184, 66, 105, 0.28);
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--k-plum);
+  font-family: var(--k-font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-out), background 0.2s ease, border-color 0.2s ease;
+}
+
+.scene--card .k-chip:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: #fff;
+  border-color: rgba(184, 66, 105, 0.55);
+}
+
+.scene--card .k-chip:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.scene--card .k-chip:focus-visible {
+  outline: 2px solid var(--k-rose);
+  outline-offset: 2px;
+}
+
+.scene--card .k-chip--accent {
+  background: linear-gradient(135deg, #e86f95 0%, #cf4c76 100%);
+  color: #fff;
+  border-color: transparent;
+}
+
+.scene--card .k-chip--accent:hover:not(:disabled) {
+  background: linear-gradient(135deg, #ef7ea0 0%, #d85882 100%);
+}
+
+/* Bottom dock row ("Turn off the lights" + "Save as Picture") */
+.scene-ui--card .keepsake-dock-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-3);
+}
+
+/* ---------- Mobile & compact portrait ---------- */
+@media (max-width: 760px) {
+  .scene--card .keepsake-stage {
+    align-items: flex-start;
+    top: calc(var(--chrome-h) + env(safe-area-inset-top) + 12px);
+    bottom: calc(var(--dock-h) + env(safe-area-inset-bottom) - 44px);
+    padding: 26px 12px 16px;
+    overflow-y: auto;
+  }
+
+  .scene--card .keepsake-card {
+    padding: 26px 16px 18px;
+    border-radius: 22px;
+  }
+
+  .scene--card .keepsake-layout {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 14px;
+  }
+
+  .scene--card .keepsake-polaroid {
+    width: min(148px, 44vw);
+    padding: 7px 7px 11px;
+    transform: rotate(-1.5deg);
+  }
+
+  .scene--card .keepsake-caption {
+    font-size: 1.15rem;
+    margin-top: 6px;
+  }
+
+  .scene--card .keepsake-header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 3px;
+    margin-bottom: 10px;
+  }
+
+  .scene--card .keepsake-content {
+    width: 100%;
+  }
+
+  .scene--card .keepsake-viewport {
+    min-height: 150px;
+  }
+
+  .scene--card .keepsake-full {
+    max-height: 32vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene--card .keepsake-polaroid,
+  .scene--card .keepsake-slide {
+    transition-duration: 0.2s !important;
+  }
+}
+
+/* =====================================================================
+   The letter overlay content (the .overlay frame itself is ui.js + base.css)
+   ===================================================================== */
+.overlay .letter-page{--letter-w:min(86vw, 560px);
+  --letter-pad:clamp(24px, 7vw, 56px) clamp(22px, 6.5vw, 56px);
+  --letter-gap:1.1em;                      /* between stanzas */
+  --letter-top:calc(var(--chrome-h) + env(safe-area-inset-top));   /* the overlay's own top padding (base.css) */
+  --letter-edge:calc((100% - var(--letter-w)) / 2 + var(--gutter));  /* the sheet's side edge, seen from the overlay */
+  --letter-paper:linear-gradient(90deg, rgba(var(--rgb-midnight), .04), rgba(var(--rgb-midnight), 0) 8%, rgba(var(--rgb-midnight), 0) 92%, rgba(var(--rgb-midnight), .04)),
+    radial-gradient(130% 480px at 50% 0, var(--c-wick), rgba(var(--rgb-wick), 0)),
+    linear-gradient(rgba(var(--rgb-tungsten), .07), rgba(var(--rgb-tungsten), .13)), var(--c-wick);
+  display:flex;flex-direction:column;align-items:center;gap:var(--sp-6)}
+.overlay .letter-page::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--c-midnight);pointer-events:none}
+
+.overlay .letter-head{position:sticky;z-index:1;top:calc(-1 * var(--letter-top));align-self:stretch;
+  display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);min-height:var(--letter-top);
+  margin:calc(-1 * var(--letter-top)) calc(-1 * (var(--gutter) + env(safe-area-inset-right))) calc(-1 * var(--sp-2)) calc(-1 * (var(--gutter) + env(safe-area-inset-left)));
+  padding:env(safe-area-inset-top) max(calc(var(--gutter) + env(safe-area-inset-right)), var(--letter-edge)) 0 max(calc(var(--gutter) + env(safe-area-inset-left)), var(--letter-edge));
+  background:var(--c-midnight)}
+.overlay .letter-head .label{min-width:0;overflow-wrap:anywhere}
+.overlay .letter-head .ghost{flex:none;margin-right:calc(-1 * var(--sp-3))}
+
+.overlay .letter-sheet{width:var(--letter-w);padding:var(--letter-pad);border-radius:var(--r-card);background:var(--letter-paper);box-shadow:var(--sh-card);
+  color:var(--c-ink);font:700 var(--step-2)/var(--lh-snug) var(--font-hand);font-variation-settings:var(--hand-axes);text-align:start;overflow-wrap:anywhere}
+.overlay .letter-stanza p{text-wrap:pretty;padding-inline-start:.8em;text-indent:-.8em}
+.overlay .letter-stanza + .letter-stanza{margin-top:var(--letter-gap)}
+.overlay .letter-stanza--last{font-size:var(--step-3)}
+.overlay .letter-signoff{margin-top:var(--letter-gap)}
+.overlay .letter-stamp{margin-top:var(--sp-5);font:italic 400 var(--step--1)/var(--lh-body) var(--font-script);font-variation-settings:normal}
+
+.overlay .letter-image{width:var(--letter-w);height:auto;border-radius:var(--r-card);box-shadow:var(--sh-card);-webkit-touch-callout:default}
+
+.overlay .letter-foot{display:flex;flex-direction:column;align-items:center;gap:var(--sp-3);max-width:var(--measure);text-align:center}
+.overlay .letter-foot .note{text-wrap:balance}
+
+@media (forced-colors:active){ .overlay .letter-sheet{forced-color-adjust:none} }
